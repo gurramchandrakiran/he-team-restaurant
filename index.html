@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>He Team Restaurant - Order Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwdyO0regl4WDsZ3RB7UaHZXFVjOG-7EHlpA&s');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .header {
+
+            background-color: rgba(44, 24, 16, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .category-nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .category-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-nav-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .category-section {
+            display: none;
+        }
+
+        .category-section.active {
+            display: block;
+        }
+
+        .cart-icon {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            cursor: pointer;
+            font-size: 2em;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .category-section {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            font-size: 2em;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .item-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-item:hover .item-image img {
+            transform: scale(1.1);
+        }
+
+        .special-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #f39c12;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.3em;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .item-details {
+            padding: 20px;
+        }
+
+        .item-details h3 {
+            font-size: 1.4em;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .friend-name {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .item-desc {
+            color: #555;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-price {
+            font-size: 1.5em;
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        .btn-add-to-cart {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .cart-modal {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.3);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            z-index: 2000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cart-modal.active {
+            transform: translateY(0);
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .cart-header h2 {
+            font-size: 1.8em;
+        }
+
+        .close-cart {
+            font-size: 2em;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .close-cart:hover {
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1.2em;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-info p {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .qty-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: background 0.3s;
+        }
+
+        .qty-btn:hover {
+            background: #2980b9;
+        }
+
+        .qty-display {
+            font-size: 1.2em;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+
+        .remove-item:hover {
+            background: #c0392b;
+        }
+
+        .cart-summary {
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .summary-row.total {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #27ae60;
+            border-top: 2px solid #27ae60;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-place-order {
+            width: 100%;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.3em;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-place-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.6);
+        }
+
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .success-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .success-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .success-content h2 {
+            font-size: 2em;
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+
+        .success-content p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .btn-close-success {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-close-success:hover {
+            transform: scale(1.05);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px 20px;
+            color: #7f8c8d;
+        }
+
+        .empty-cart-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-icon {
+                right: 20px;
+            }
+        }
+
+        /* Admin Styles */
+        .admin-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #2c3e50;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            z-index: 2000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .admin-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: none;
+            /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        body.admin-mode .delete-btn {
+            display: flex;
+        }
+
+        .add-item-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: none;
+            /* Hidden by default */
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+        }
+
+        body.admin-mode .add-item-btn {
+            display: inline-block;
+        }
+
+        .admin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+        }
+
+        .admin-modal.active {
+            display: flex;
+        }
+
+        .admin-modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .admin-modal h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #7f8c8d;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .btn-submit {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🍽️ He Team Restaurant</h1>
+        <p>Order Delicious Food Online</p>
+        <div class="category-nav">
+            <a href="#main-course" class="category-nav-btn">🍛 Main Course</a>
+            <a href="#snacks" class="category-nav-btn">🍟 Snacks & Sides</a>
+            <a href="#beverages" class="category-nav-btn">🥤 Beverages</a>
+            <a href="#desserts" class="category-nav-btn">🍰 Desserts</a>
+        </div>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Main Course -->
+        <div class="category-section" id="main-course">
+            <h2 class="category-title">🍛 Main Course</h2>
+            <div class="menu-grid">
+                <!-- Ashok–Vijaya Royal Biryani -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);">
+                        <img src="https://food.annapurnaderoyal.com/wp-content/uploads/2021/07/Royal-Biryani.jpg"
+                            alt="Ashok–Vijaya Royal Biryani">
+                    </div>
+                    <div class="item-details">
+                        <h3>Ashok–Vijaya Royal Biryani</h3>
+                        <p class="friend-name">by Ashok & Vijaya</p>
+                        <p class="item-desc">A majestic biryani blending Ashok’s bold flavors with Vijaya’s royal touch.
+                        </p>
+                        <div class="item-footer">
+                            <span class="item-price">₹250</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Ashok–Vijaya Royal Biryani', 250, 'Ashok & Vijaya')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teja–Teju Twin Taste Pulao -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+                        <img src="https://i.ytimg.com/vi/r8wqmPiqt30/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD7AOAg4eM0-TkJ4zoOjD2OQvNKSA"
+                            alt="Teja–Teju Twin Taste Pulao">
+                    </div>
+                    <div class="item-details">
+                        <h3>Teja–Teju Twin Taste Pulao</h3>
+                        <p class="friend-name">by Teja & Teju</p>
+                        <p class="item-desc">A colorful pulao with two signature flavors — spicy Teja & sweet Teju.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹220</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Teja–Teju Twin Taste Pulao', 220, 'Teja & Teju')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kesava–Chandini Moonlight Paneer Curry -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);">
+                        <img src="https://i.ytimg.com/vi/kYyG1gn6ABU/sddefault.jpg"
+                            alt="Kesava–Chandini Moonlight Paneer Curry">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kesava–Chandini Moonlight Paneer Curry</h3>
+                        <p class="friend-name">by Kesava & Chandini</p>
+                        <p class="item-desc">A rich, creamy paneer curry inspired by their calm, moonlit vibe.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹200</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kesava–Chandini Moonlight Paneer Curry', 200, 'Kesava & Chandini')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diswanth–Charitha Fusion Fried Rice -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <img src="https://figjamandlimecordial.com/wp-content/uploads/2010/03/friedrice-011.jpg"
+                            alt="Diswanth–Charitha Fusion Fried Rice">
+                    </div>
+                    <div class="item-details">
+                        <h3>Diswanth–Charitha Fusion Fried Rice</h3>
+                        <p class="friend-name">by Diswanth & Charitha</p>
+                        <p class="item-desc">A fun mix of spicy & tangy fried rice, just like this fusion pair.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹180</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Diswanth–Charitha Fusion Fried Rice', 180, 'Diswanth & Charitha')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Siva–Santhosini Harmony Veg Korma -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzES9QOEY7PRyJgW0wX3_TfITCjUsVXhRyjQ&s"
+                            alt="Siva–Santhosini Harmony Veg Korma">
+                    </div>
+                    <div class="item-details">
+                        <h3>Siva–Santhosini Harmony Veg Korma</h3>
+                        <p class="friend-name">by Siva & Santhosini</p>
+                        <p class="item-desc">A smooth and creamy korma symbolizing their peaceful harmony.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹190</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Siva–Santhosini Harmony Veg Korma', 190, 'Siva & Santhosini')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jai–Lakshmi Divine Dum Biryani -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #fddb92 0%, #d1fdff 100%);">
+                        <img src="https://lh3.googleusercontent.com/kGEO8-7NwvkG-UZi2uKFIfC6UPEIFOuUH-O-Dt-u7R9QT85DWTj5qwEovXqsgFM3K82W75ITkQ_LjRic2ktPp-ty4QCOo7-lz_OJsRz4"
+                            alt="Jai–Lakshmi Divine Dum Biryani">
+                    </div>
+                    <div class="item-details">
+                        <h3>Jai–Lakshmi Divine Dum Biryani</h3>
+                        <p class="friend-name">by Jai & Lakshmi</p>
+                        <p class="item-desc">A heavenly dum biryani slow-cooked with Jai & Lakshmi’s divine flavor
+                            combo.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹260</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Jai–Lakshmi Divine Dum Biryani', 260, 'Jai & Lakshmi')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PrakashPappu and HasiniAvakayya -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);">
+                        <img src="https://th-i.thgim.com/public/incoming/330wx5/article68080438.ece/alternates/FREE_1200/Muddapappu%20avakai.jpg"
+                            alt="PrakashPappu and HasiniAvakayya">
+                    </div>
+                    <div class="item-details">
+                        <h3>PrakashPappu and HasiniAvakayya</h3>
+                        <p class="friend-name">by Prakash & Hasini</p>
+                        <p class="item-desc">it feels a beautiful love and marriage</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹280</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('PrakashPappu and HasiniAvakayya', 280, 'Prakash & Hasini')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prasanth Pulihora -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #f9d423 0%, #ff4e50 100%);">
+                        <img src="https://cookingfromheart.com/wp-content/uploads/2019/05/Mamidikaya-Pulihora-Prep-17-500x500.jpg"
+                            alt="Prasanth Pulihora">
+                    </div>
+                    <div class="item-details">
+                        <h3>Prasanth Pulihora</h3>
+                        <p class="friend-name">by Prasanth</p>
+                        <p class="item-desc">its a name with full of happiness</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹150</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Prasanth Pulihora', 150, 'Prasanth')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kiran’s Sunshine Biryani -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #fddb92 0%, #d1fdff 100%);">
+                        <img src="https://madhurasrecipe.com/wp-content/uploads/2022/12/Chicken-Biryani-Featured.jpg"
+                            alt="Kiran’s Sunshine Biryani">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kiran’s Sunshine Biryani</h3>
+                        <p class="friend-name">by Kiran</p>
+                        <p class="item-desc">A bright and flavorful biryani that shines with Kiran’s energy.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹240</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kiran’s Sunshine Biryani', 240, 'Kiran')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kiran–Kala Rainbow Biryani -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                        <img src="https://i.ytimg.com/vi/p5KXgDx_lww/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCyveTUMc5n5nfnTQzDj2UtWiUIDg"
+                            alt="Kiran–Kala Rainbow Biryani">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kiran–Kala Rainbow Biryani</h3>
+                        <p class="friend-name">by Kiran & Kala</p>
+                        <p class="item-desc">Colorful layered biryani mixing Kiran’s spice with Kala’s calm flavor.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹250</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kiran–Kala Rainbow Biryani', 250, 'Kiran & Kala')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- BuddarajuBhojanam -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <img src="https://b.zmtcdn.com/data/pictures/chains/1/18412861/b9258405e32630a91798218684618a85.jpg"
+                            alt="BuddarajuBhojanam">
+                    </div>
+                    <div class="item-details">
+                        <h3>BuddarajuBhojanam</h3>
+                        <p class="friend-name">by Buddaraju</p>
+                        <p class="item-desc">A grand feast with authentic flavors, just like a royal banquet.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹350</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('BuddarajuBhojanam', 350, 'Buddaraju')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- BuddarajuAshokBhojanam -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRh0ZiWnVKRSq_-2MExQNAcLIqlrWh3HdFJUA&s"
+                            alt="BuddarajuAshokBhojanam">
+                    </div>
+                    <div class="item-details">
+                        <h3>BuddarajuAshokBhojanam</h3>
+                        <p class="friend-name">by Buddaraju & Ashok</p>
+                        <p class="item-desc">A royal combination of flavors from Buddaraju and Ashok, served with love.
+                        </p>
+                        <div class="item-footer">
+                            <span class="item-price">₹380</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('BuddarajuAshokBhojanam', 380, 'Buddaraju & Ashok')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Snacks & Sides -->
+        <div class="category-section" id="snacks">
+            <h2 class="category-title">🍟 Snacks & Sides</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);">
+                        <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/12/samosa-recipe.jpg"
+                            alt="Anjali's Samosas">
+                    </div>
+                    <div class="item-details">
+                        <h3>Anjali's Samosas</h3>
+                        <p class="friend-name">by Anjali</p>
+                        <p class="item-desc">Crispy potato and pea pastries (3 pieces)</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹60</span>
+                            <button class="btn-add-to-cart" onclick="addToCart('Anjali\'s Samosas', 60, 'Anjali')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Ashok-Vijaya Crunchy Couple Cutlet -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <img src="https://www.whiskaffair.com/wp-content/uploads/2020/09/Veg-Cutlet-2-1-1200x1800.jpg"
+                            alt="Ashok-Vijaya Crunchy Couple Cutlet">
+                    </div>
+                    <div class="item-details">
+                        <h3>Ashok-Vijaya Crunchy Couple Cutlet</h3>
+                        <p class="friend-name">by Ashok & Vijaya</p>
+                        <p class="item-desc">A power-pair cutlet crispy on the outside, soft and romantic inside.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹120</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Ashok-Vijaya Crunchy Couple Cutlet', 120, 'Ashok & Vijaya')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teja-Teju Twin Twist Fries -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR55p8hGO_zqGdBxXrFfz0JZ7q3RY082NYXXg&s"
+                            alt="Teja-Teju Twin Twist Fries">
+                    </div>
+                    <div class="item-details">
+                        <h3>Teja-Teju Twin Twist Fries</h3>
+                        <p class="friend-name">by Teja & Teju</p>
+                        <p class="item-desc">Two flavors twisted together just like Teja and Teju — spicy & sweet.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹130</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Teja-Teju Twin Twist Fries', 130, 'Teja & Teju')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kesava-Chandini Sparkle Samosas -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);">
+                        <img src="https://i0.wp.com/paattiskitchen.com/wp-content/uploads/2023/04/kmc_20230401_003949.jpg?resize=1024%2C576&ssl=1"
+                            alt="Kesava-Chandini Sparkle Samosas">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kesava-Chandini Sparkle Samosas</h3>
+                        <p class="friend-name">by Kesava & Chandini</p>
+                        <p class="item-desc">Samosas so bright and crunchy they shine like Kesava & Chandini.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹70</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kesava-Chandini Sparkle Samosas', 70, 'Kesava & Chandini')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diswanth-Charitha Fusion Fingers -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+                        <img src="https://i.ytimg.com/vi/hLIgykmAf1o/mqdefault.jpg"
+                            alt="Diswanth-Charitha Fusion Fingers">
+                    </div>
+                    <div class="item-details">
+                        <h3>Diswanth-Charitha Fusion Fingers</h3>
+                        <p class="friend-name">by Diswanth & Charitha</p>
+                        <p class="item-desc">A fun fusion of cheesy & tangy sticks representing the perfect duo.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹110</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Diswanth-Charitha Fusion Fingers', 110, 'Diswanth & Charitha')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Siva-Santhosini Magic Munch Rolls -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);">
+                        <img src="https://preview.redd.it/these-rolls-are-called-island-double-crunch-and-magic-v0-dwbf4pieh8be1.jpeg?width=640&crop=smart&auto=webp&s=3721904e834c1b4c74a7290fadf2031e64129adc"
+                            alt="Siva-Santhosini Magic Munch Rolls">
+                    </div>
+                    <div class="item-details">
+                        <h3>Siva-Santhosini Magic Munch Rolls</h3>
+                        <p class="friend-name">by Siva & Santhosini</p>
+                        <p class="item-desc">Crispy mini-rolls filled with the magical combo of Siva & Santhosini’s
+                            flavor vibe.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹140</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Siva-Santhosini Magic Munch Rolls', 140, 'Siva & Santhosini')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jai–Lakshmi Divine Delight Cutlet -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg5p5jJlQeQboF6bPSfbbTg79k1G9bBknprA&s"
+                            alt="Jai–Lakshmi Divine Delight Cutlet">
+                    </div>
+                    <div class="item-details">
+                        <h3>Jai–Lakshmi Divine Delight Cutlet</h3>
+                        <p class="friend-name">by Jai & Lakshmi</p>
+                        <p class="item-desc">A heavenly crispy cutlet blessed with the perfect balance of Jai’s spice
+                            and Lakshmi’s sweetness.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹125</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Jai–Lakshmi Divine Delight Cutlet', 125, 'Jai & Lakshmi')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kiran’s Crispy Power Pops -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ68kEmVs5CgicY_bWnrbpYXgRKsuuEnB7GSB0CyHfnu50a661yTPKLfK5J3zNAE44J9E&usqp=CAU"
+                            alt="Kiran’s Crispy Power Pops">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kiran’s Crispy Power Pops</h3>
+                        <p class="friend-name">by Kiran</p>
+                        <p class="item-desc">Super-crispy bite-sized pops filled with spicy creamy goodness.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹110</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kiran’s Crispy Power Pops', 110, 'Kiran')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kiran–Kala Crunchy Combo Bites -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+                        <img src="https://media-assets.swiggy.com/swiggy/image/upload/f_auto,q_auto,fl_lossy/jh6wklowfpzch8capo37"
+                            alt="Kiran–Kala Crunchy Combo Bites">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kiran–Kala Crunchy Combo Bites</h3>
+                        <p class="friend-name">by Kiran & Kala</p>
+                        <p class="item-desc">Mini crispy bites that are half fiery, half cheesy – just like their combo.
+                        </p>
+                        <div class="item-footer">
+                            <span class="item-price">₹120</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kiran–Kala Crunchy Combo Bites', 120, 'Kiran & Kala')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beverages -->
+        <div class="category-section" id="beverages">
+            <h2 class="category-title">🥤 Beverages</h2>
+            <div class="menu-grid">
+                <!-- Ashok–Vijaya Royal Rose Shake -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <img src="https://i0.wp.com/dishesandflavors.com/wp-content/uploads/2020/06/IMG_3940-1.jpg?fit=2110%2C1582&ssl=1"
+                            alt="Ashok–Vijaya Royal Rose Shake">
+                    </div>
+                    <div class="item-details">
+                        <h3>Ashok–Vijaya Royal Rose Shake</h3>
+                        <p class="friend-name">by Ashok & Vijaya</p>
+                        <p class="item-desc">A classy rose-flavored shake that blends Ashok’s charm with Vijaya’s
+                            elegance.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹140</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Ashok–Vijaya Royal Rose Shake', 140, 'Ashok & Vijaya')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teja–Teju Sparkling Love Soda -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZnHz-5d1XQLoW1h5yECN8Gyy6oitXYH2p8w&s"
+                            alt="Teja–Teju Sparkling Love Soda">
+                    </div>
+                    <div class="item-details">
+                        <h3>Teja–Teju Sparkling Love Soda</h3>
+                        <p class="friend-name">by Teja & Teju</p>
+                        <p class="item-desc">A fizzy, sweet, and tangy soda that perfectly matches the Teja–Teju vibe.
+                        </p>
+                        <div class="item-footer">
+                            <span class="item-price">₹90</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Teja–Teju Sparkling Love Soda', 90, 'Teja & Teju')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kesava–Chandini Moonlight Mocktail -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+                        <img src="https://s3-media0.fl.yelpcdn.com/bphoto/BtbJE2Roc5Q1FvF0hHHopw/348s.jpg"
+                            alt="Kesava–Chandini Moonlight Mocktail">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kesava–Chandini Moonlight Mocktail</h3>
+                        <p class="friend-name">by Kesava & Chandini</p>
+                        <p class="item-desc">A glowing mint-lime mocktail inspired by their moonlight chemistry.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹110</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kesava–Chandini Moonlight Mocktail', 110, 'Kesava & Chandini')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diswanth–Charitha Candy Crush Cooler -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScDpPxKbcpOuLByd0bFif4Vs_AGlq0xYckpy_SkJt2Zr6nVOsOOIDyiU8bYfI66Ioylrs&usqp=CAU"
+                            alt="Diswanth–Charitha Candy Crush Cooler">
+                    </div>
+                    <div class="item-details">
+                        <h3>Diswanth–Charitha Candy Crush Cooler</h3>
+                        <p class="friend-name">by Diswanth & Charitha</p>
+                        <p class="item-desc">A playful fruity cooler that mixes Diswanth’s energy with Charitha’s
+                            sweetness.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹100</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Diswanth–Charitha Candy Crush Cooler', 100, 'Diswanth & Charitha')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Siva–Santhosini Blissful Blue Lagoon -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEAliR9QwKSAtRiKaSfAlLLia51IiW-6Erww&s"
+                            alt="Siva–Santhosini Blissful Blue Lagoon">
+                    </div>
+                    <div class="item-details">
+                        <h3>Siva–Santhosini Blissful Blue Lagoon</h3>
+                        <p class="friend-name">by Siva & Santhosini</p>
+                        <p class="item-desc">A refreshing blue lagoon drink symbolizing their calm & happy combo.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹130</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Siva–Santhosini Blissful Blue Lagoon', 130, 'Siva & Santhosini')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jai–Lakshmi Divine Lassi -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCGBDQOFzKXfTfLcwRpluf1vioVeAXjrfMlw&s"
+                            alt="Jai–Lakshmi Divine Lassi">
+                    </div>
+                    <div class="item-details">
+                        <h3>Jai–Lakshmi Divine Lassi</h3>
+                        <p class="friend-name">by Jai & Lakshmi</p>
+                        <p class="item-desc">A holy and heavenly sweet lassi, blessed with Jai & Lakshmi’s perfect
+                            blend.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹80</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Jai–Lakshmi Divine Lassi', 80, 'Jai & Lakshmi')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kiran–Kala Cool Vibe Mocktail -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <img src="https://food.fnr.sndimg.com/content/dam/images/food/fullset/2019/5/13/0/FNK_Non-Alcoholic-Margarita_H1_s4x3.jpg.rend.hgtvcom.1280.960.85.suffix/1557773601167.webp"
+                            alt="Kiran–Kala Cool Vibe Mocktail">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kiran–Kala Cool Vibe Mocktail</h3>
+                        <p class="friend-name">by Kiran & Kala</p>
+                        <p class="item-desc">A chilled fruity mocktail that balances Kiran’s energy and Kala’s cool
+                            nature.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹110</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kiran–Kala Cool Vibe Mocktail', 110, 'Kiran & Kala')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desserts -->
+        <div class="category-section" id="desserts">
+            <h2 class="category-title">🍰 Desserts</h2>
+            <div class="menu-grid">
+                <!-- Ashok–Vijaya Shahi Sweet Hearts -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCKjLxT7l-g2q6iyMhp62K5pN15ZfUHNU39mNKVa5A33IHRuMuBk4uV7rB8sHPZgMW14A&usqp=CAU"
+                            alt="Ashok–Vijaya Shahi Sweet Hearts">
+                    </div>
+                    <div class="item-details">
+                        <h3>Ashok–Vijaya Shahi Sweet Hearts</h3>
+                        <p class="friend-name">by Ashok & Vijaya</p>
+                        <p class="item-desc">Royal heart-shaped sweets filled with the warm sweetness of Ashok and
+                            Vijaya’s combo.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹150</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Ashok–Vijaya Shahi Sweet Hearts', 150, 'Ashok & Vijaya')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diswanth–Charitha Choco Fusion Cake -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #434343 0%, #000000 100%);">
+                        <img src="https://assets.oyegifts.com/flowers-n-gifts/vendordata/product/yuvan-279.jpg"
+                            alt="Diswanth–Charitha Choco Fusion Cake">
+                    </div>
+                    <div class="item-details">
+                        <h3>Diswanth–Charitha Choco Fusion Cake</h3>
+                        <p class="friend-name">by Diswanth & Charitha</p>
+                        <p class="item-desc">A chocolate explosion cake mixing Diswanth’s craziness with Charitha’s
+                            smooth sweetness.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹180</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Diswanth–Charitha Choco Fusion Cake', 180, 'Diswanth & Charitha')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jai–Lakshmi Bliss Boondi Laddu -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqcftdRdbocwa28MXUjE8O8Iw5oBKHLAcBvA&s"
+                            alt="Jai–Lakshmi Bliss Boondi Laddu">
+                    </div>
+                    <div class="item-details">
+                        <h3>Jai–Lakshmi Bliss Boondi Laddu</h3>
+                        <p class="friend-name">by Jai & Lakshmi</p>
+                        <p class="item-desc">Golden laddus symbolizing Jai and Lakshmi’s divine bliss combo.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹100</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Jai–Lakshmi Bliss Boondi Laddu', 100, 'Jai & Lakshmi')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Siva–Santhosini Sweet Harmony Pudding -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);">
+                        <img src="https://png.pngtree.com/png-vector/20240804/ourmid/pngtree-sweet-harmony-combining-berries-and-chocolate-sauce-in-desserts-png-image_13373087.png"
+                            alt="Siva–Santhosini Sweet Harmony Pudding">
+                    </div>
+                    <div class="item-details">
+                        <h3>Siva–Santhosini Sweet Harmony Pudding</h3>
+                        <p class="friend-name">by Siva & Santhosini</p>
+                        <p class="item-desc">A soft, creamy pudding that melts exactly like the harmony between Siva &
+                            Santhosini.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹120</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Siva–Santhosini Sweet Harmony Pudding', 120, 'Siva & Santhosini')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kesava–Chandini Moonlight Misti Bowl -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #cfd9df 0%, #e2ebf0 100%);">
+                        <img src="https://thumbs.dreamstime.com/b/indian-sweets-gulab-jamun-yellow-laddu-purple-barfi-garnished-indian-sweets-gulab-jamun-yellow-laddu-purple-382437291.jpg"
+                            alt="Kesava–Chandini Moonlight Misti Bowl">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kesava–Chandini Moonlight Misti Bowl</h3>
+                        <p class="friend-name">by Kesava & Chandini</p>
+                        <p class="item-desc">A glowing dessert bowl with rabdi, nuts & silver foil — inspired by their
+                            moonlight vibe.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹160</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kesava–Chandini Moonlight Misti Bowl', 160, 'Kesava & Chandini')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teja–Teju Strawberry Love Pastry -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5Sd320Hvl_bFNdpMjP_HMb9lxfQxK4ZmXJQ&s"
+                            alt="Teja–Teju Strawberry Love Pastry">
+                    </div>
+                    <div class="item-details">
+                        <h3>Teja–Teju Strawberry Love Pastry</h3>
+                        <p class="friend-name">by Teja & Teju</p>
+                        <p class="item-desc">A cute pink pastry layered with sweet cream just like Teja & Teju’s perfect
+                            pairing.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹90</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Teja–Teju Strawberry Love Pastry', 90, 'Teja & Teju')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kiran–Sasi Kala Sweet Forever Brownie -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #434343 0%, #000000 100%);">
+                        🍫
+                    </div>
+                    <div class="item-details">
+                        <h3>Kiran–Sasi Kala Sweet Forever Brownie</h3>
+                        <p class="friend-name">by Kiran & Sasi Kala</p>
+                        <p class="item-desc">Warm chocolate brownie topped with ice cream, made for sharing only by this
+                            duo.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹160</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kiran–Sasi Kala Sweet Forever Brownie', 160, 'Kiran & Sasi Kala')">Add
+                                to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kiran–Kala Sweet Story Pudding -->
+                <div class="menu-item">
+                    <div class="item-image" style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);">
+                        <img src="https://www.carveyourcraving.com/wp-content/uploads/2020/09/gulab-jamun-thandai-mousse-fusion-dessert.jpg"
+                            alt="Kiran–Kala Sweet Story Pudding">
+                    </div>
+                    <div class="item-details">
+                        <h3>Kiran–Kala Sweet Story Pudding</h3>
+                        <p class="friend-name">by Kiran & Kala</p>
+                        <p class="item-desc">A soft, creamy pudding that tastes like their cute friendship story.</p>
+                        <div class="item-footer">
+                            <span class="item-price">₹130</span>
+                            <button class="btn-add-to-cart"
+                                onclick="addToCart('Kiran–Kala Sweet Story Pudding', 130, 'Kiran & Kala')">Add to
+                                Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>🛒 Your Cart</h2>
+            <span class="close-cart" onclick="toggleCart()">✖</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <h3>Your cart is empty!</h3>
+                <p>Add some delicious items to get started</p>
+            </div>
+        </div>
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>GST (5%):</span>
+                <span id="gst">₹0</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span id="total">₹0</span>
+            </div>
+            <button class="btn-place-order" onclick="placeOrder()">Place Order 🎉</button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✅</div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Your order has been received and will be prepared shortly.</p>
+            <p><strong>Total Amount: <span id="orderTotal">₹0</span></strong></p>
+            <p>Enjoy your meal from He Team Restaurant! 🍽️</p>
+            <button class="btn-close-success" onclick="closeSuccessModal()">Continue Ordering</button>
+        </div>
+    </div>
+
+    <!-- Admin Toggle Button -->
+    <button class="admin-toggle-btn" onclick="toggleAdminLogin()">⚙️</button>
+
+    <!-- Admin Login Modal -->
+    <div class="admin-modal" id="adminLoginModal">
+        <div class="admin-modal-content">
+            <span class="close-modal" onclick="closeAdminModal('adminLoginModal')">✖</span>
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter admin password">
+            </div>
+            <button class="btn-submit" onclick="checkAdminPassword()">Login</button>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="admin-modal" id="addItemModal">
+        <div class="admin-modal-content">
+            <span class="close-modal" onclick="closeAdminModal('addItemModal')">✖</span>
+            <h2>Add New Item</h2>
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" id="newItemName" placeholder="e.g. Special Biryani">
+            </div>
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="newItemPrice" placeholder="e.g. 250">
+            </div>
+            <div class="form-group">
+                <label>Friend Name (Creator)</label>
+                <input type="text" id="newItemFriend" placeholder="e.g. John & Jane">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="newItemDesc" rows="3" placeholder="Description of the item..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Image URL</label>
+                <input type="text" id="newItemImage" placeholder="https://...">
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="newItemCategory">
+                    <option value="main-course">Main Course</option>
+                    <option value="snacks">Snacks & Sides</option>
+                    <option value="beverages">Beverages</option>
+                    <option value="desserts">Desserts</option>
+                </select>
+            </div>
+            <button class="btn-submit" onclick="saveNewItem()">Add Item</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function addToCart(name, price, friend) {
+            const existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    friend: friend,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+            showNotification(name + ' added to cart!');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+            } else {
+                updateCart();
+            }
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Your cart is empty!</h3>
+                        <p>Add some delicious items to get started</p>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>by ${item.friend} • ₹${item.price}</p>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span class="qty-display">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const gst = subtotal * 0.05;
+                const total = subtotal + gst;
+
+                document.getElementById('subtotal').textContent = '₹' + subtotal.toFixed(2);
+                document.getElementById('gst').textContent = '₹' + gst.toFixed(2);
+                document.getElementById('total').textContent = '₹' + total.toFixed(2);
+
+                cartSummary.style.display = 'block';
+            }
+        }
+
+        function toggleCart() {
+            const cartModal = document.getElementById('cartModal');
+            cartModal.classList.toggle('active');
+        }
+
+        function placeOrder() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) * 1.05;
+            document.getElementById('orderTotal').textContent = '₹' + total.toFixed(2);
+
+            document.getElementById('successModal').classList.add('active');
+            toggleCart();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+            cart = [];
+            updateCart();
+        }
+
+        function showNotification(message) {
+            console.log(message);
+        }
+
+        // Page navigation system
+        function showCategory(categoryId) {
+            document.querySelectorAll('.category-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            document.querySelectorAll('.category-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const targetSection = document.getElementById(categoryId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            const activeBtn = document.querySelector(`[href="#${categoryId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.category-nav-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                showCategory(targetId);
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', function () {
+            showCategory('main-course');
+            initAdmin();
+        });
+
+        // --- Admin Logic ---
+
+        function initAdmin() {
+            // 1. Inject Delete Buttons into existing items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                injectDeleteButton(item);
+            });
+
+            // 2. Load persisted changes (Added/Removed items)
+            loadMenuChanges();
+
+            // 3. Inject "Add Item" buttons to categories
+            const categories = ['main-course', 'snacks', 'beverages', 'desserts'];
+            categories.forEach(catId => {
+                const section = document.getElementById(catId);
+                const title = section.querySelector('.category-title');
+                const addBtn = document.createElement('button');
+                addBtn.className = 'add-item-btn';
+                addBtn.innerHTML = '+ Add New Item';
+                addBtn.onclick = () => openAddItemModal(catId);
+                // Insert after title
+                title.parentNode.insertBefore(addBtn, title.nextSibling);
+            });
+        }
+
+        function injectDeleteButton(itemNode) {
+            if (itemNode.querySelector('.delete-btn')) return;
+
+            const btn = document.createElement('button');
+            btn.className = 'delete-btn';
+            btn.innerHTML = '🗑️';
+            btn.onclick = (e) => {
+                e.stopPropagation(); // Prevent opening item details or other clicks
+                deleteItem(itemNode);
+            };
+
+            // Append to the image container for positioning
+            const imgContainer = itemNode.querySelector('.item-image');
+            if (imgContainer) {
+                imgContainer.appendChild(btn);
+            }
+        }
+
+        function toggleAdminLogin() {
+            if (document.body.classList.contains('admin-mode')) {
+                // Logout
+                document.body.classList.remove('admin-mode');
+                showNotification('Admin mode disabled');
+            } else {
+                // Show Login
+                document.getElementById('adminLoginModal').classList.add('active');
+            }
+        }
+
+        function closeAdminModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function checkAdminPassword() {
+            const pass = document.getElementById('adminPassword').value;
+            if (pass === 'admin123') { // Simple hardcoded password
+                document.body.classList.add('admin-mode');
+                closeAdminModal('adminLoginModal');
+                showNotification('Welcome Admin! You can now add/remove items.');
+                document.getElementById('adminPassword').value = '';
+            } else {
+                alert('Incorrect Password!');
+            }
+        }
+
+        function deleteItem(itemNode) {
+            if (!confirm('Are you sure you want to delete this item?')) return;
+
+            const name = itemNode.querySelector('h3').innerText;
+
+            // 1. Add to removed list
+            let removedItems = JSON.parse(localStorage.getItem('removedItems') || '[]');
+            if (!removedItems.includes(name)) {
+                removedItems.push(name);
+                localStorage.setItem('removedItems', JSON.stringify(removedItems));
+            }
+
+            // 2. If it was a custom added item, remove from added list too
+            let addedItems = JSON.parse(localStorage.getItem('addedItems') || '[]');
+            const newAddedItems = addedItems.filter(i => i.name !== name);
+            if (addedItems.length !== newAddedItems.length) {
+                localStorage.setItem('addedItems', JSON.stringify(newAddedItems));
+            }
+
+            // 3. Remove from DOM
+            itemNode.remove();
+            showNotification('Item deleted');
+        }
+
+        function openAddItemModal(preselectCategory) {
+            document.getElementById('newItemCategory').value = preselectCategory || 'main-course';
+            document.getElementById('addItemModal').classList.add('active');
+        }
+
+        function saveNewItem() {
+            const name = document.getElementById('newItemName').value;
+            const price = document.getElementById('newItemPrice').value;
+            const friend = document.getElementById('newItemFriend').value;
+            const desc = document.getElementById('newItemDesc').value;
+            const image = document.getElementById('newItemImage').value;
+            const category = document.getElementById('newItemCategory').value;
+
+            if (!name || !price || !friend) {
+                alert('Please fill in at least Name, Price, and Friend Name');
+                return;
+            }
+
+            const itemData = {
+                name,
+                price: parseFloat(price),
+                friend,
+                desc,
+                image,
+                category
+            };
+
+            // 1. Save to LocalStorage
+            let addedItems = JSON.parse(localStorage.getItem('addedItems') || '[]');
+            addedItems.push(itemData);
+            localStorage.setItem('addedItems', JSON.stringify(addedItems));
+
+            // 2. Render immediately
+            renderItemToDOM(itemData);
+
+            // 3. Close & Reset
+            closeAdminModal('addItemModal');
+            document.getElementById('newItemName').value = '';
+            document.getElementById('newItemPrice').value = '';
+            document.getElementById('newItemFriend').value = '';
+            document.getElementById('newItemDesc').value = '';
+            document.getElementById('newItemImage').value = '';
+
+            showNotification('Item added successfully!');
+        }
+
+        function loadMenuChanges() {
+            // 1. Hide removed items
+            const removedItems = JSON.parse(localStorage.getItem('removedItems') || '[]');
+            document.querySelectorAll('.menu-item').forEach(item => {
+                const name = item.querySelector('h3').innerText;
+                if (removedItems.includes(name)) {
+                    item.remove();
+                }
+            });
+
+            // 2. Render added items
+            const addedItems = JSON.parse(localStorage.getItem('addedItems') || '[]');
+            addedItems.forEach(item => {
+                renderItemToDOM(item);
+            });
+        }
+
+        function renderItemToDOM(item) {
+            const section = document.getElementById(item.category);
+            if (!section) return;
+
+            const grid = section.querySelector('.menu-grid');
+
+            const div = document.createElement('div');
+            div.className = 'menu-item';
+            div.innerHTML = `
+                <div class="item-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                    <img src="${item.image || 'https://via.placeholder.com/300?text=No+Image'}" alt="${item.name}">
+                </div>
+                <div class="item-details">
+                    <h3>${item.name}</h3>
+                    <p class="friend-name">by ${item.friend}</p>
+                    <p class="item-desc">${item.desc || ''}</p>
+                    <div class="item-footer">
+                        <span class="item-price">₹${item.price}</span>
+                        <button class="btn-add-to-cart" onclick="addToCart('${item.name}', ${item.price}, '${item.friend}')">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+
+            // Inject delete button
+            injectDeleteButton(div);
+
+            grid.appendChild(div);
+        }
+    </script>
+</body>
+
+</html>
